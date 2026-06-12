@@ -1,0 +1,21 @@
+# 日志配置
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+  file:
+    # 日志文件的保存路径和名字
+    name: logs/application.log
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%-5level) %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{50} : %msg%n"
+
+  logback:
+    rollingpolicy:
+      # 日志切割策略：每天生成一个新文件，或者达到 10MB 切割，防止单个文件撑爆硬盘
+      max-file-size: 10MB
+      max-history: 7 # 保留最近 7 天的日志
+

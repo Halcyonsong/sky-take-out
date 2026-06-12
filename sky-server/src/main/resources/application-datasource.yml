@@ -1,0 +1,16 @@
+spring:
+  main:
+    allow-circular-references: true #保留老师文件依赖循环临时解决方案，后面可能删
+  datasource:
+    druid:
+       url: jdbc:mysql://127.0.0.1:3306/sky_take_out?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai #数据库连接地址,后面选填
+       username: root
+       password: 1234
+       driver-class-name: com.mysql.cj.jdbc.Driver
+
+  data: #非关系型数据库的配置
+    redis: #redis 数据库信息
+      host: localhost
+      port: 6379
+
+
