@@ -12,5 +12,6 @@ spring:
   profiles:
     include:
       - datasource
+      - mybatis
       - jwt
       - weblog

@@ -1,11 +1,9 @@
-package com.sky.category;
+package com.sky.category.dto;
 
 import lombok.Data;
 
-import java.io.Serializable;
-
 @Data
-public class CategoryDTO implements Serializable {
+public class CategoryDTO {
 
     //主键
     private Long id;

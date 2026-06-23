@@ -25,6 +25,9 @@ public interface GlobalConstant {
      */
     interface JwtClaims {
         String EMP_ID = "empId";     // 员工ID
+        String EMP_USERNAME = "empUserName";     // 员工username
+        String EMP_NAME = "empName";     // 员工name
+
         String USER_ID = "userId";   // 微信用户ID
         String PHONE = "phone";      // 手机号
         String USERNAME = "username";// 用户名
@@ -38,6 +41,7 @@ public interface GlobalConstant {
         String PASSWORD_ERROR = "密码错误";
         String ACCOUNT_NOT_FOUND = "账号不存在";
         String ACCOUNT_LOCKED = "账号被锁定";
+        String TOKEN_ERROR = "Token 无效或已过期";
         String UNKNOWN_ERROR = "未知错误";
         String USER_NOT_LOGIN = "用户未登录";
         String ALREADY_EXIST = "用户已存在";

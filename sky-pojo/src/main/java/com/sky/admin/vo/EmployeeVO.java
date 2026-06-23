@@ -1,9 +1,17 @@
 package com.sky.admin.vo;
 
 import com.sky.base.BaseEntity;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
+@Data
+@EqualsAndHashCode(callSuper = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class EmployeeVO extends BaseEntity {
-    private static final long serialVersionUID = 1L;
+    private Long id;
 
     private String username;
 

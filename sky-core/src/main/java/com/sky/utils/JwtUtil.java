@@ -2,6 +2,7 @@ package com.sky.utils;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
+import com.sky.properties.JwtProperties;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -12,22 +13,21 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class JwtUtil {
 
-    private final String adminSecretKey;
-    private final long adminTtl;
-    private final String adminTokenName;
+    private final JwtProperties jwtProperties;
+
 
     public String genToken(Map<String, Object> claims) {
         return JWT.create()
-                .withClaim(adminTokenName, claims)
-                .withExpiresAt(new Date(System.currentTimeMillis() + adminTtl))
-                .sign(Algorithm.HMAC256(adminSecretKey));
+                .withClaim(jwtProperties.getAdminTokenName(), claims)
+                .withExpiresAt(new Date(System.currentTimeMillis() + jwtProperties.getAdminTtl()))
+                .sign(Algorithm.HMAC256(jwtProperties.getAdminSecretKey()));
     }
 
     public Map<String, Object> parseToken(String token) {
-        return JWT.require(Algorithm.HMAC256(adminSecretKey))
+        return JWT.require(Algorithm.HMAC256(jwtProperties.getAdminSecretKey()))
                 .build()
                 .verify(token)
-                .getClaim(adminTokenName)
+                .getClaim(jwtProperties.getAdminTokenName())
                 .asMap();
     }
 }

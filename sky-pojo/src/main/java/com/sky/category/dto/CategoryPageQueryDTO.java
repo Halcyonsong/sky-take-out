@@ -1,11 +1,9 @@
-package com.sky.category;
+package com.sky.category.dto;
 
 import lombok.Data;
 
-import java.io.Serializable;
-
 @Data
-public class CategoryPageQueryDTO implements Serializable {
+public class CategoryPageQueryDTO {
 
     //页码
     private int page;

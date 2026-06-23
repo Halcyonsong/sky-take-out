@@ -1,4 +1,4 @@
-package com.sky.config;
+package com.sky.employee.employeeconfig;
 
 import com.sky.provider.UserIdProvider;
 import com.sky.utils.ThreadLocalUtil;
